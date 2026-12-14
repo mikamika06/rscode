@@ -126,7 +126,8 @@ impl Workbench {
     /// `EditorInput.getName`: "Search: {query}" for a search editor (`SearchEditorInput.getName`), the file name otherwise.
     pub(super) fn editor_name(&self, editor: &crate::editor::OpenEditor) -> String {
         if editor.document().scheme == crate::notebook::NOTEBOOK_EDITOR_SCHEME {
-            let key = editor.document().path.to_string_lossy().into_owned();
+            let document = editor.document();
+            let key = document.path.to_string_lossy();
             if let Some(name) = self.interactive_name(&key) {
                 return name;
             }
